@@ -1,127 +1,123 @@
 import React from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis
-} from 'recharts';
-import { Trophy, Goal, Users, Zap } from 'lucide-react';
+import { Trophy, Target, Zap, Award, Star, BarChart2, ShieldCheck, TrendingUp } from 'lucide-react';
 
-const mainStats = [
-  { metric: 'Ballon dOr', messi: 8, ronaldo: 5 },
-  { metric: 'Golden Shoes', messi: 6, ronaldo: 4 },
-  { metric: 'Assists', messi: 374, ronaldo: 254 },
-  { metric: 'Direct FK Goals', messi: 65, ronaldo: 63 }
-];
-
-const profileData = [
-  { subject: 'Playmaking', A: 98, B: 75 },
-  { subject: 'Finishing', A: 96, B: 98 },
-  { subject: 'Dribbling', A: 99, B: 82 },
-  { subject: 'Passing', A: 97, B: 80 },
-  { subject: 'Physicality', A: 70, B: 95 }
-];
+const StatBox = ({ label, value }: { label: string; value: string | number }) => (
+  <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 hover:border-blue-500/50 transition-colors">
+    <div className="text-2xl font-bold text-white">{value}</div>
+    <div className="text-xs text-slate-400 uppercase tracking-widest mt-1">{label}</div>
+  </div>
+);
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-8 font-sans">
-      <header className="max-w-6xl mx-auto text-center mb-12">
-        <h1 className="text-5xl font-extrabold mb-4 bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-          Messi vs Ronaldo: The Statistical Superiority
-        </h1>
-        <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-          Why many analysts consider Lionel Messi the more complete player based on goal efficiency, creation metrics, and individual honors.
-        </p>
-      </header>
-
-      <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-        {/* Main Awards Chart */}
-        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-          <div className="flex items-center gap-2 mb-6">
-            <Trophy className="text-yellow-500" />
-            <h2 className="text-xl font-bold">Individual Honors</h2>
+    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-blue-500/30">
+      {/* Hero Section */}
+      <nav className="p-6 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <div className="flex items-center gap-2 font-bold text-xl uppercase tracking-tighter">
+            <Star className="text-yellow-500 fill-yellow-500" />
+            GOAT Debate
           </div>
-          <div className="h-80 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={mainStats}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                <XAxis dataKey="metric" stroke="#94a3b8" />
-                <YAxis stroke="#94a3b8" />
-                <Tooltip 
-                  contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #334155', borderRadius: '8px' }}
-                  itemStyle={{ color: '#fff' }}
-                />
-                <Legend />
-                <Bar dataKey="messi" name="Messi" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="ronaldo" name="Ronaldo" fill="#ef4444" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="text-sm text-slate-500">Data Updated: 2024</div>
+        </div>
+      </nav>
+
+      <main className="max-w-7xl mx-auto px-6 py-12">
+        <div className="text-center mb-16">
+          <h1 className="text-5xl md:text-7xl font-black mb-6 bg-gradient-to-b from-white to-slate-500 bg-clip-text text-transparent">
+            THE MATHEMATICAL GOAT
+          </h1>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            While Ronaldo is the greatest athlete to play the sport, Messi is the greatest footballer. 
+            Here is a breakdown of why the Argentine holds the edge.
+          </p>
+        </div>
+
+        {/* Analysis Grid */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-20">
+          {/* Efficiency Factor */}
+          <div className="bg-slate-900/50 p-8 rounded-3xl border border-slate-800">
+            <div className="bg-blue-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+              <Target className="text-blue-500" />
+            </div>
+            <h3 className="text-xl font-bold mb-4">Lethal Efficiency</h3>
+            <p className="text-slate-400 mb-6">
+              Messi averages higher goals-per-game (0.78) compared to Ronaldo (0.72) despite playing 
+              deeper. He needs fewer shots to score and possesses a higher career completion rate for dribbles.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              <StatBox label="Ballon d'Or" value="8" />
+              <StatBox label="Golden Boots" value="6" />
+            </div>
+          </div>
+
+          {/* Playmaking Factor */}
+          <div className="bg-slate-900/50 p-8 rounded-3xl border border-slate-800">
+            <div className="bg-emerald-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+              <Zap className="text-emerald-500" />
+            </div>
+            <h3 className="text-xl font-bold mb-4">The Complete Playmaker</h3>
+            <p className="text-slate-400 mb-6">
+              Ronaldo is a goalscorer. Messi is a goalscorer, a playmaker, and a dribbler. 
+              With 350+ career assists, Messi controls the tempo, the vision, and the final pass.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              <StatBox label="Assists" value="360+" />
+              <StatBox label="Chances Created" value="High" />
+            </div>
+          </div>
+
+          {/* The Trophy Factor */}
+          <div className="bg-slate-900/50 p-8 rounded-3xl border border-slate-800">
+            <div className="bg-yellow-500/10 w-12 h-12 rounded-lg flex items-center justify-center mb-6">
+              <Trophy className="text-yellow-500" />
+            </div>
+            <h3 className="text-xl font-bold mb-4">The Final Word</h3>
+            <p className="text-slate-400 mb-6">
+              The 2022 World Cup completed the puzzle. Messi led Argentina as the tournament's best player, 
+              cementing his legacy with the one trophy that eluded his rival.
+            </p>
+            <div className="grid grid-cols-2 gap-4">
+              <StatBox label="Trophies" value="44" />
+              <StatBox label="World Cups" value="1" />
+            </div>
           </div>
         </div>
 
-        {/* Playstyle Radar Chart */}
-        <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
-          <div className="flex items-center gap-2 mb-6">
-            <Zap className="text-blue-500" />
-            <h2 className="text-xl font-bold">Playstyle Profile (Out of 100)</h2>
-          </div>
-          <div className="h-80 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="80%" data={profileData}>
-                <PolarGrid stroke="#334155" />
-                <PolarAngleAxis dataKey="subject" stroke="#94a3b8" />
-                <Radar name="Messi" dataKey="A" stroke="#3b82f6" fill="#3b82f6" fillOpacity={0.6} />
-                <Radar name="Ronaldo" dataKey="B" stroke="#ef4444" fill="#ef4444" fillOpacity={0.6} />
-                <Legend />
-              </RadarChart>
-            </ResponsiveContainer>
+        {/* Comparative Quote Section */}
+        <div className="border-t border-slate-800 pt-16">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold mb-6 italic text-blue-400">
+                "Don't write about him, don't try to describe him. Just watch him."
+              </h2>
+              <p className="text-slate-400">
+                - Pep Guardiola on Lionel Messi.
+              </p>
+            </div>
+            <div className="space-y-6">
+              <div className="flex gap-4">
+                <ShieldCheck className="text-blue-500 shrink-0" />
+                <div>
+                  <h4 className="font-bold">Consistency</h4>
+                  <p className="text-sm text-slate-500">15+ years at the absolute peak of tactical and technical performance.</p>
+                </div>
+              </div>
+              <div className="flex gap-4">
+                <TrendingUp className="text-blue-500 shrink-0" />
+                <div>
+                  <h4 className="font-bold">Evolution</h4>
+                  <p className="text-sm text-slate-500">Transitioned from a pace-heavy winger to a creative false-9 to the world's best deep-lying playmaker.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <footer className="mt-32 text-center text-slate-600 border-t border-slate-900 pt-8">
+          <p>© 2024 The Football Archive. All statistics reflective of career averages as of current data.</p>
+        </footer>
       </main>
-
-      <section className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
-          <Goal className="text-blue-400 mb-3" />
-          <h3 className="text-xl font-bold mb-2">Output Efficiency</h3>
-          <p className="text-slate-400 text-sm">
-            Messi averages a goal or assist every 71 minutes of play across his career, 
-            compared to Ronaldo's 88 minutes. This higher per-minute productivity 
-            is a key differentiator in offensive impact.
-          </p>
-        </div>
-
-        <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
-          <Users className="text-blue-400 mb-3" />
-          <h3 className="text-xl font-bold mb-2">The Playmaker Advantage</h3>
-          <p className="text-slate-400 text-sm">
-            Messi has won the IFFHS World's Best Playmaker award 5 times. 
-            His ability to control the tempo of the game and create 120+ more 
-            career assists makes him a dual-threat goalscorer and creator.
-          </p>
-        </div>
-
-        <div className="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
-          <Trophy className="text-blue-400 mb-3" />
-          <h3 className="text-xl font-bold mb-2">Collective Success</h3>
-          <p className="text-slate-400 text-sm">
-            With 44 trophies, Lionel Messi is the most decorated player in history. 
-            His World Cup win in 2022 serves as a statistical and thematic peak 
-            that many argue settles the debate.
-          </p>
-        </div>
-      </section>
-
-      <footer className="text-center mt-16 text-slate-500 text-xs">
-        Data sources include Opta, IFFHS, and official career databases. Stats updated as of 2024.
-      </footer>
     </div>
   );
 }
